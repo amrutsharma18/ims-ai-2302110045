@@ -1,0 +1,25 @@
+import cadquery as cq
+
+# Plate dimensions (mm)
+length = 80
+width = 50
+thickness = 10
+hole_diameter = 20
+
+# Create rectangular plate
+plate = (
+    cq.Workplane("XY")
+    .box(length, width, thickness)
+)
+
+# Create a through-hole at the centre
+plate = plate.faces(">Z").workplane().hole(hole_diameter)
+
+# Display volume and validity
+solid = plate.val()
+
+print("Valid:", solid.isValid())
+print("Volume:", round(solid.Volume(), 1), "mm3")
+
+# Export STL file
+cq.exporters.export(plate, "plate.stl")

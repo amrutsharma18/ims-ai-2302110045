@@ -1,0 +1,28 @@
+from cadquery import func as cf
+
+def clutch_brick():
+    length = 31.2
+    width = 15.6
+    height = 9.6
+    stud_d = 4.8
+    stud_h = 1.7
+
+    brick = cf.box(length, width, height)
+
+    for x in [-12, -4, 4, 12]:
+        for y in [-4, 4]:
+            stud = cf.cylinder(d=stud_d, h=stud_h)
+            stud = stud.moved(x=x, y=y, z=height/2 + stud_h/2)
+            brick = brick + stud
+
+    return brick
+
+
+brick = clutch_brick()
+
+assert brick.isValid()
+
+print("Volume:", round(brick.Volume(), 1))
+print("Faces:", len(brick.Faces()))
+
+brick.exportStl("brick.stl")
